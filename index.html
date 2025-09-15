@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Coverflow - One Page Portfolio</title>
+    <link href="./bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="templatemo-3d-coverflow.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <!--
+
+TemplateMo 595 3d coverflow
+
+https://templatemo.com/tm-595-3d-coverflow
+
+-->
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="#home" class="logo-container d-flex">
+            <div class="logo">
+                <div>
+                    <img src="./images/logo.png">
+                </div>
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <rect x="10" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(-15 17.5 50)" />
+                <rect x="35" y="15" width="15" height="70" fill="url(#grad1)" />
+                <rect x="60" y="25" width="15" height="50" fill="url(#grad1)" transform="rotate(15 67.5 50)" />
+                <circle cx="50" cy="50" r="45" fill="none" stroke="url(#grad1)" stroke-width="2" opacity="0.5" />
+                </svg>
+            </div>
+            <div>
+                <h4>Thiru Labs</h4>
+            </div>
+        </a>
+
+        <nav class="main-menu" id="mainMenu">
+            <a href="#home" class="menu-item active">Home</a>
+            <a href="#about" class="menu-item position-relative">Products
+                <i class="bi bi-caret-down-fill"></i>
+                <ul class="nav-links">
+                    <li>ThIRU 1CE</li>
+                    <li>ThIRU EDR</li>
+                    <li>ThIRU PICO</li>
+                    <li>ThIRU Essentials</li>
+                    <li>ThIRU Enterprise</li>
+                </ul>
+            </a>
+            <a href="#contact" class="menu-item position-relative">Solutions
+                <i class="bi bi-caret-down-fill"></i>
+                <ul class="nav-links">
+                    <li>Solutions by Topic</li>
+                    <li>Solutions by Industry</li>
+                </ul>
+            </a>
+            <a href="https://github.com" target="_blank" class="menu-item position-relative">Company
+                <i class="bi bi-caret-down-fill"></i>
+                <ul class="nav-links">
+                    <li>About Us</li>
+                    <li>Our Team</li>
+                </ul>
+            </a>
+            <a href="#" target="_blank" class="menu-item position-relative">Contact Detials
+                <i class="bi bi-caret-down-fill"></i>
+                <ul class="nav-links">
+                    <li>Contact With Us</li>
+                </ul>
+            </a>
+            <!-- <a href="#" target="_blank" class="menu-item  outlined-btn">Contact Us</a> -->
+            <button type="button" class="btn btn-outline-light primary-button ">
+                <a href="Contact.html" target="_blank">Contact Us</a>
+            </button>
+
+        </nav>
+
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="section hero-sec">
+        <div class="coverflow-wrapper">
+            <div class="info carousel-info">
+                <h2 id="current-title">Rapid Response toDefence Infrastructure</h2>
+                <div class="d-flex align-items-center justify-content-between hero-content">
+                    <p id="current-description">Cyber Attacks and Risk Mitigation</p>
+                    <button type="button" class="btn btn-dark d-flex align-items-center justify-content-between gap-2 ">
+                        <img src="./images/right-up.svg" style="height:16px;">
+                        <a href="#" target="_blank" class="link-button">Request Demo</a>
+                    </button>
+                </div>
+
+                <!-- <a href="#" target="_blank" class="menu-item  outlined-btn">Contact Us</a> -->
+            </div>
+
+            <div class="coverflow-container" tabindex="0">
+                <div class="coverflow" id="coverflow">
+
+                    <div class="coverflow-item" data-index="3">
+                        <div class="cover image-loading">
+                            <img src="./images/18167.jpg" alt="Ocean Sunset" loading="lazy">
+                        </div>
+                        <div class="reflection"></div>
+                    </div>
+                    <div class="coverflow-item" data-index="4">
+                        <div class="cover image-loading">
+                            <img src="./images/57a987c0-d873-4cdb-b921-bed6cd313f89.jpg" alt="Desert Dunes"
+                                loading="lazy">
+                        </div>
+                        <div class="reflection"></div>
+                    </div>
+                    <div class="coverflow-item" data-index="5">
+                        <div class="cover image-loading">
+                            <img src="./images/cybersecurity-concept-illustration.jpg" alt="Starry Night"
+                                loading="lazy">
+                        </div>
+                        <div class="reflection"></div>
+                    </div>
+                    <div class="coverflow-item" data-index="6">
+                        <div class="cover image-loading">
+                            <img src="./images/man-working-laptop-with-words-keypads-screen.jpg" alt="Waterfall"
+                                loading="lazy">
+                        </div>
+                        <div class="reflection"></div>
+                    </div>
+                </div>
+
+                <button class="nav-button prev" onclick="navigate(-1)">‹</button>
+                <button class="nav-button next" onclick="navigate(1)">›</button>
+
+                <div class="dots-container" id="dots"></div>
+
+                <!-- Play/Pause Button -->
+                <button class="play-pause-button" id="playPauseBtn" onclick="toggleAutoplay()">
+                    <span class="play-icon">▶</span>
+                    <span class="pause-icon" style="display: none;">❚❚</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="future-proof-sec">
+        <div>
+            <div>
+                <h2 class="text-center" style="color: #CD0001;">LEADER IN</h2>
+                <h3 class="text-white text-center">FUTURE PROOF CYBER SECURITY SOLUTIONS</h3>
+            </div>
+
+            <div class="d-flex gap-2 align-items-center justify-content-center flex-wrap mt-4">
+                <small>
+                    <label class="badge bg-danger">Financial Services</label>
+                </small>
+                <small>
+                    <label class="badge bg-danger"> Health</label></small>
+                <small>
+                    <label class="badge bg-danger"> Government</label></small>
+                <small>
+                    <label class="badge bg-danger"> Defence</label>
+                </small>
+                <small>
+                    <label class="badge bg-danger"> Critical Infrastructure</label>
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="">
+        <div class="about-content">
+            <div class="about-header mb-3">
+                <small>A Platform for Rapid Response for Cyber Warfare</small>
+                <h2 class="mt-1">Threat Intelligence Response Unit (ThIRU)</h2>
+                <p>A Security Intelligence Platform built on the principles of Zero Trust Architecture (ZTA) to
+                    effectively reduce cyber risks.</p>
+                <div class="mt-4">
+                    <hr>
+                    <b class="badge bg-danger mt-2">THIRU CAPABLE OF</b>
+                </div>
+
+                <div class="inte-sec mt-4">
+
+                    <div class="row g-0 text-center">
+                        <div class="col-12 col-md-12 col-lg-6">
+                            <div class="about-info">
+
+                                <ul class="feature-list ">
+                                    <li class="align-items-start text-start">ThIRU monitors all components
+                                        (architecture) of
+                                        your infrastructure including
+                                        people, application, data, endpoint device, laptop, network, servers, cloud,
+                                        on-prem, hybrid and across boundaries.</li>
+
+                                    <li class="align-items-start text-start">ThIRU incident management system an
+                                        integrated
+                                        component of ThIRU is an ICU for
+                                        cyber threat management.</li>
+
+                                    <li class="align-items-start text-start">On its own as well as integrated with a
+                                        multi-vendor ecosystem, ThIRU is an
+                                        one-stop-shop for cyber risk management.</li>
+
+                                    <li class="align-items-start text-start">Using ThIRU you can comply with E8, NIST,
+                                        CIS,
+                                        ISO27001 guidelines & frameworks with
+                                        ease.</li>
+
+                                    <li class="align-items-start text-start">Rapid monitoring using AI based algorithms
+                                    </li>
+
+                                    <li class="align-items-start text-start">Humanly impossible hence, built-in extreme
+                                        analytics</li>
+
+                                    <li class="align-items-start text-start">Rapid response capability enablement with
+                                        interoperability</li>
+
+                                    <li class="align-items-start text-start">Extreme analytics an MI based learning for
+                                        future proofing</li>
+                                    <li class="align-items-start text-start">Stop sophisticated cyberattacks and reduce
+                                        your blast radius</li>
+                                </ul>
+
+
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-12 col-lg-6">
+                            <div class="about-info">
+
+                                <ul class="feature-list">
+
+                                    <li class="align-items-start text-start">Integrated and inter-operable near
+                                        real-time blast impact</li>
+                                    <li class="align-items-start text-start">Visualize blast radius like never before
+                                        using our patent pending blast radius
+                                        tool
+                                    </li>
+                                    <li class="align-items-start text-start">Orchestration across the layers</li>
+                                    <li class="align-items-start text-start">Protection stack for multiple layers</li>
+
+                                    <li class="align-items-start text-start">Inbuilt “Unified dashboard” to provide you
+                                        single pane glass of view</li>
+                                    <li class="align-items-start text-start">Integrate existing cyber security
+                                        solutions, Vendor and product agnostic</li>
+                                    <li class="align-items-start text-start">Compliance management across the layers
+                                    </li>
+                                    <li class="align-items-start text-start">Zoom-in zoom-out capability</li>
+                                    <li class="align-items-start text-start">Reduce time for detection & Stop the spread
+                                    </li>
+                                    <li class="align-items-start text-start">Transgress on-prem, cloud, hybrid across
+                                        all layers of architecture for
+                                        monitoring.
+                                    </li>
+                                </ul>
+
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+        </div>
+    </section>
+
+    <!-- optimized -->
+    <section id="contact" class="section">
+        <div class="contact-content">
+            <div class="contact-header mt-2">
+                <h2 class="main-heading ">Optimized For Enterprise - Level Deployment</h2>
+                <p>Built for scalability, security, and seamless integration—ensuring reliable performance at scale.</p>
+            </div>
+
+
+            <div class="row">
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/maximize.svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                Unlimited Scalability
+                            </h3>
+                            <p style="color:#79808a">
+                                Securing identifies for small business to large conglomerate of enterprises, scalable in
+                                minutes. Scaleup and scale down with tough rink fencin
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/bag.svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                Multiple Business Model
+                            </h3>
+                            <p style="color:#79808a">
+                                Small business with single OU to federated large scale multiple businesses with multiple
+                                OU
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/protection (1).svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                Secure And Safe
+                            </h3>
+                            <p style="color:#79808a">
+                                Keep you identity secure in the platform.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/24-7.svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                High Availability
+                            </h3>
+                            <p style="color:#79808a">
+                                Ensure 24/7 uptime and negate the risk of data loss for your infrastructure with high
+                                availability solution
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/flexibility.svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                Flexible
+                            </h3>
+                            <p style="color:#79808a">
+                                Simple to complex business model supported. On-prem, hybrid and cloud deployment
+                                services. Multiple-roles user supported.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 mb-3">
+                    <div class="optimized-card">
+                        <div class="optimized-icon">
+                            <img src="./images/handshake.svg">
+                        </div>
+                        <div>
+                            <h3 class="text-white mb-3">
+                                Partner And Vendor-Backed
+                            </h3>
+                            <p style="color:#79808a">
+                                Supported by 3rd party integrations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Icu for cyber threts -->
+    <section id="contact" class="" style="height: fit-content;">
+        <div class="cyber-threats-sec w-100">
+            <div class="cyber-threats-content">
+                <div class="contact-header">
+                    <h2 class="main-heading bg-light">Endpoint to Edge Device Complete Cyber Security Solutions In a
+                        Single
+                        Platform</h2>
+                    <button type="button" class="btn btn-danger primary-button">Request for Demo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="">
+            <div class="contact-header mt-2">
+                <h2>Backed By Professional Services</h2>
+            </div>
+
+
+            <div class="inte-sec mt-4">
+
+                <div class="row g-0 text-center">
+                    <div class="col-12 col-md-12 col-lg-6">
+                        <div class="about-info">
+
+                            <ul class="feature-list">
+
+                                <li class="align-items-start text-start">Cyber Audits including ISO27001 & Essential 8
+                                </li>
+                                <li class="align-items-start text-start">Microsoft services and consultation</li>
+                                <li class="align-items-start text-start">Hardware and purchasing services</li>
+                                <li class="align-items-start text-start">Secure access [Access Control]</li>
+                                <li class="align-items-start text-start">Manage employees [Identity Management]</li>
+                                <li class="align-items-start text-start">Manage laptops & desktops [Malware / Ransomware
+                                    protection]</li>
+                                <li class="align-items-start text-start">Regular machine cleanup [Device hygiene]</li>
+                                <li class="align-items-start text-start">Regular machines and software update [Patching]
+                                </li>
+                                <li class="align-items-start text-start">Sensitive data protection [Data encryption &
+                                    Vault]</li>
+
+                            </ul>
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-12 col-lg-6">
+                        <div class="about-info">
+
+                            <ul class="feature-list">
+                                <li class="align-items-start text-start">Secure data storages [Regular cloud backup]
+                                </li>
+                                <li class="align-items-start text-start">Check vulnerabilities[Vulnerability scanning
+                                    and reporting]</li>
+                                <li class="align-items-start text-start">Check applications & fix loopholes [Penetration
+                                    testing]</li>
+                                <li class="align-items-start text-start">Service desk and ticketing</li>
+                                <li class="align-items-start text-start">Cyber consultation</li>
+                                <li class="align-items-start text-start">Control USB data transfers [USB port block]
+                                </li>
+                                <li class="align-items-start text-start">Wi-Fi network protection [IDS-IPS]</li>
+                                <li class="align-items-start text-start">Email phishing/spam protection</li>
+                            </ul>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Integrated -->
+    <section class="contact-content text-center contact-header mt-2">
+        <h2>Integrated with ThIRU Unified Dashboard</h2>
+        <p style="max-width:100%;" class="mb-2">ThIRU Labs is focused on creating a Unified Dashboard solution through
+            the development of their proprietary
+            platform known as the “ThIRU Unified Dashboard.” Harness the speed, scalability, and pertinence of the ThIRU
+            Unified Dashboard to propel security operations and enhance the effectiveness of threat hunting activities.
+        </p>
+        <p style="max-width:100%;" class="mb-2">
+            ThIRU Unified dashboard software solution collects and aggregates log data generated throughout the
+            organization’s technology infrastructure, from host systems and applications to network and security devices
+            such as firewalls and antivirus filters. The software then identifies and categorizes incidents and events,
+            as well as analyzes them.
+        </p>
+        <p style="max-width:100%;">ThIRU provides role base access through login page, which users can access the
+            allocated areas of the data.
+
+        </p>
+    </section>
+
+
+    <!-- Monitored -->
+    <section class="contact-content text-center contact-header">
+
+        <div class="row text-center">
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <h3 style="color:#CD0001;">Check Services That Can Be Monitored Using ThIRU ➡​</h3>
+                <img src="./images/Monitored.png" alt="Monitored" width="300px">
+            </div>
+
+            <div class="col-sm-12 col-md-6 col-lg-6">
+                <div class="monitor-1">
+                    <p class="text-start mb-2">- ThIRU is a comprehensive monitoring tool designed to help businesses
+                        keep track of their
+                        various services. By using ThIRU, you can easily stay up-to-date on the health of your systems
+                        and services to ensure that everything is running smoothly.</p>
+
+                    <p class="text-start mb-2">- With the click of a button, you can monitor a range of services to make
+                        sure that they are
+                        functioning at peak capacity. By regularly monitoring your services with ThIRU, you can quickly
+                        identify and address any issues before they become major problems.</p>
+
+                    <p class="text-start mb-2">- In addition to its monitoring capabilities, ThIRU also provides
+                        detailed reports on the
+                        performance of your services, making it easy to track your business’s progress over time and
+                        make informed decisions about its future.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer2 -->
+    <footer class="footer2">
+        <div class="footer-content">
+            <marquee behavior="Scroll" direction="left"><b>USER | ENDPOINT | NETWORK | INFRA | APPLICATIONS | DATA |
+                    THREATS | CLOUD | MOBILE</b></marquee>
+        </div>
+    </footer>
+
+    <footer class="contacts">
+        <div class="footer-content">
+            <div class="row g-0 text-center ">
+                <div class="col-sm-12 col-md-4 col-lg-4">
+
+                    <img src="./images/logo.png" alt="Monitored" width="100px">
+                    <p>ThIRU is a comprehensive monitoring tool designed to help businesses keep track of their various
+                        services. By using ThIRU, you can easily stay up-to-date on the health of your systems and
+                        services
+                        to ensure that everything is running smoothly.​</p>
+                </div>
+
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <h3>Quick links</h3>
+                    <ul class="footerlist">
+                        <li> <a href="index.html" class="">Home</a></li>
+
+                        <li>
+                            <a href="#about" class="">Products</a>
+                        </li>
+                        <li> <a href="#contact" class="">Solutions</a></li>
+
+                        <li> <a href="https://github.com" target="_blank" class="">Company</a></li>
+                        <li> <a href="#" target="_blank" class="">Contact Detials</a></li>
+
+
+                    </ul>
+
+
+                    <h3>More</h3>
+                    <ul class="footerlist">
+                        <li> <a href="#" class="">Career
+                            </a></li>
+
+                        <li>
+                            <a href="#" class="">About Us</a>
+                        </li>
+                        <li> <a href="#" class="">Events</a></li>
+
+                        <li> <a href="#" target="_blank" class="">
+                                Privacy Policy</a></li>
+
+                    </ul>
+
+                </div>
+                <div class="col-sm-12 col-md-4 col-lg-4">
+                    <h3>Contact Info</h3>
+                    <p>AUSTRALIA
+                        305, 65 Victor Cr, Narre
+                        Warren, Victoria 3805,
+                        Australia
+                        +61 (1) 300 400 377
+                        info@thirulabs.com
+                        INDIA
+                        Lv 1, 5th main Road Raghuvanahalli, Bengaluru INDIA 560 062
+                        +91 97398 41151
+
+                        USA
+                        16192 Coastal Hwy
+                        Lewes DE 19958 USA
+                        +1 800 616 487</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-copyright">
+                © 2025 3D Coverflow. All rights reserved. | Designed by <a href="https://templatemo.com" target="_blank"
+                    rel="noopener noreferrer">TemplateMo</a>
+            </div>
+            <div class="footer-links">
+                <a href="#privacy" onclick="event.preventDefault(); alert('Privacy Policy page would go here');">Privacy
+                    Policy</a>
+                <a href="#terms" onclick="event.preventDefault(); alert('Terms of Service page would go here');">Terms
+                    of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <span>↑</span>
+    </div>
+
+    <script src="templatemo-3d-coverflow-scripts.js"></script>
+
+</body>
+
+</html>
